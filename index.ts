@@ -9,6 +9,7 @@ import definePlugin from "@utils/types";
 import { GuildMemberStore, SelectedGuildStore, UserStore } from "@webpack/common";
 
 import { startNameplateInk, stopNameplateInk } from "./nameplateInk";
+import inkStyle from "./style.css?managed";
 
 function getMember() {
     const guildId = SelectedGuildStore.getGuildId();
@@ -22,6 +23,7 @@ export default definePlugin({
     name: "UserPanelServerProfile",
     description: "Show the current server's avatar, nameplate, avatar decoration, display name style and nickname in your account panel instead of your main profile's",
     authors: [{ name: "heart_menace", id: 281162701303185408n }],
+    managedStyle: inkStyle,
 
     patches: [
         {

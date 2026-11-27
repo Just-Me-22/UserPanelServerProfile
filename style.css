@@ -1,0 +1,39 @@
+section[class*="panels_"] {
+    --np-ink: var(--np-plate, #8fc6d1);
+    --np-ink-flow: linear-gradient(90deg, var(--np-plate, #8fc6d1), var(--np-plate-2, #c9b8ff), var(--np-plate-3, #8fc6d1), var(--np-plate-2, #c9b8ff), var(--np-plate, #8fc6d1));
+}
+
+section[class*="panels_"] button :is(svg, div[class*="icon"]),
+section[class*="panels_"] [class*="panelSubtextContainer"] svg {
+    color: var(--np-ink) !important;
+}
+
+section[class*="panels_"] button svg[fill="currentColor"],
+section[class*="panels_"] button svg [fill="currentColor"],
+section[class*="panels_"] [class*="panelSubtextContainer"] svg [fill="currentColor"] {
+    fill: url(#np-ink-gradient) var(--np-ink) !important;
+}
+
+section[class*="panels_"] [class*="panelSubtextContainer"] {
+    color: var(--np-ink) !important;
+}
+
+section[class*="panels_"] [class*="panelSubtextContainer"] :is(span, div):not(:has(> :is(span, div))) {
+    background: var(--np-ink-flow) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: np-ink-flow 8s linear infinite;
+}
+
+@keyframes np-ink-flow {
+    to {
+        background-position: 200% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section[class*="panels_"] [class*="panelSubtextContainer"] :is(span, div) {
+        animation: none;
+    }
+}
